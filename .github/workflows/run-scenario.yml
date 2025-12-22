@@ -2,8 +2,8 @@ name: Run Scenario
 
 on:
   push:
-    paths:
-      - 'scenario.toml'
+      branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   run:
