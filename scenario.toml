@@ -24,7 +24,7 @@ port = 9001
 agentbeats_id = "ecoagent-naive-last-value"
 
 [participants.env]
-AGENT_ID = "naive_last_value"
+AGENT_ID = "naive-last-value"
 
 [assessment]
 num_rounds = 1
