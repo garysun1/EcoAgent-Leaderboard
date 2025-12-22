@@ -1,0 +1,29 @@
+[scenario]
+id = "ecoagent-housing"
+name = "EcoAgent Housing Forecasting"
+description = "Green agent evaluates housing price forecasting agents under resource constraints."
+
+results_path = "output/results.json"
+
+[green_agent]
+name = "EcoAgent Green Agent"
+role = "green"
+
+image = "ghcr.io/chuk1123/ecoagent-green:latest"
+
+command = []
+port = 9000
+
+[[participants]]
+id = "naive_last_value"
+name = "Naive Last Value Agent"
+role = "participant"
+
+image = "ghcr.io/chuk1123/ecoagent-white-baseline:latest"
+port = 9001
+
+[participants.env]
+AGENT_ID = "naive_last_value"
+
+[assessment]
+num_rounds = 1
