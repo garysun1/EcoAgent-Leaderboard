@@ -10,9 +10,12 @@ name = "ecoagent-green"
 role = "green"
 
 image = "ghcr.io/chuk1123/ecoagent-green:latest"
-command = []
-port = 9000
+
+port = 9009
 agentbeats_id = "ecoagent-green"
+
+[green_agent.env]
+AGENT_PORT = "9009"
 
 [[participants]]
 id = "naive-last-value"
