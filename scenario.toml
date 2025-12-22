@@ -6,23 +6,21 @@ description = "Green agent evaluates housing price forecasting agents under reso
 results_path = "output/results.json"
 
 [green_agent]
-name = "EcoAgent Green Agent"
+name = "ecoagent-green"
 role = "green"
 
 image = "ghcr.io/chuk1123/ecoagent-green:latest"
 command = []
 port = 9000
-
 agentbeats_id = "ecoagent-green"
 
 [[participants]]
 id = "naive_last_value"
-name = "Naive Last Value Agent"
+name = "ecoagent-naive-last-value"
 role = "participant"
 
 image = "ghcr.io/chuk1123/ecoagent-white-baseline:latest"
 port = 9001
-
 agentbeats_id = "ecoagent-naive-last-value"
 
 [participants.env]
