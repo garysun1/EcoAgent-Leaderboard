@@ -16,6 +16,7 @@ agentbeats_id = "ecoagent-green"
 
 [green_agent.env]
 AGENT_PORT = "9009"
+AGENT_URL = "http://green-agent:9009/"
 
 [[participants]]
 id = "naive-last-value"
