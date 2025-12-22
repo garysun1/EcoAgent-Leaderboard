@@ -1,0 +1,37 @@
+[scenario]
+id = "ecoagent-housing"
+name = "EcoAgent Housing Forecasting"
+description = "Green agent evaluates housing price forecasting agents under resource constraints."
+
+results_path = "output/results.json"
+
+[green_agent]
+name = "ecoagent-green"
+role = "green"
+
+image = "ghcr.io/chuk1123/ecoagent-green:latest"
+
+port = 9009
+agentbeats_id = "ecoagent-green"
+
+[green_agent.env]
+AGENT_PORT = "9009"
+AGENT_URL = "http://green-agent:9009/"
+
+[[participants]]
+id = "naive-last-value"
+name = "ecoagent-naive-last-value"
+role = "participant"
+
+image = "ghcr.io/chuk1123/ecoagent-white-baseline:latest"
+port = 9001
+agentbeats_id = "ecoagent-naive-last-value"
+
+[participants.env]
+AGENT_ID = "naive-last-value"
+AGENT_PORT = "9009"
+GREEN_AGENT_URL = "http://green-agent:9009"
+AGENT_URL = "http://ecoagent-naive-last-value:9009/"
+
+[assessment]
+num_rounds = 1
