@@ -15,7 +15,7 @@ port = 9000
 agentbeats_id = "ecoagent-green"
 
 [[participants]]
-id = "naive_last_value"
+id = "naive-last-value"
 name = "ecoagent-naive-last-value"
 role = "participant"
 
