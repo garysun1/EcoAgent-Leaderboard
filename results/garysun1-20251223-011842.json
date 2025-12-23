@@ -1,0 +1,24 @@
+{
+  "participants": {
+    "ecoagent-naive-last-value": "ecoagent-naive-last-value"
+  },
+  "results": [
+    {
+      "metric": "rmse",
+      "rmse": 1355.0,
+      "train_target_std": 1937.29218,
+      "accuracy_norm": 0.58843,
+      "datasets_used": 1,
+      "eff_bonus": 0.5,
+      "final_score": 0.5619,
+      "score": 0.5619,
+      "predictions": [
+        16733.0
+      ],
+      "true_values": [
+        15378.0
+      ],
+      "id": "ecoagent-naive-last-value"
+    }
+  ]
+}
