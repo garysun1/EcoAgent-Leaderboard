@@ -56,7 +56,19 @@ jobs:
           password: ${{ secrets.GHCR_TOKEN }}
 
       - name: Run assessment
-        run: docker compose up --exit-code-from agentbeats-client --abort-on-container-exit
+        run: |
+          chmod 777 output
+          docker compose up --exit-code-from agentbeats-client --abort-on-container-exit
+
+      - name: Fix permissions for results
+        run: sudo chown -R $USER:$USER output
+
+      - name: Debug - Show results content
+        run: |
+          echo "Listing output directory:"
+          ls -l output/
+          echo "Printing results.json:"
+          cat output/results.json
 
       - name: Generate submission metadata
         id: metadata
