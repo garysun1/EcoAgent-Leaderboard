@@ -2,7 +2,7 @@ name: Run Scenario
 
 on:
   push:
-      branches: [ main ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -27,8 +27,15 @@ jobs:
       - name: Generate docker-compose.yml
         run: python generate_compose.py --scenario scenario.toml
 
-      - name: Create output directory
-        run: mkdir -p output && chmod 777 output
+      # Make sure the host directories exist and are writable before Docker runs
+      - name: Prepare directories
+        run: |
+          mkdir -p output
+          mkdir -p results
+          mkdir -p submissions
+          chmod 777 output
+          chmod 777 results
+          chmod 777 submissions
 
       - name: Export secrets as environment variables
         env:
@@ -57,6 +64,7 @@ jobs:
 
       - name: Run assessment
         run: |
+          # Extra safety: ensure output is still writable right before compose
           chmod 777 output
           docker compose up --exit-code-from agentbeats-client --abort-on-container-exit
 
@@ -66,9 +74,9 @@ jobs:
       - name: Debug - Show results content
         run: |
           echo "Listing output directory:"
-          ls -l output/
-          echo "Printing results.json:"
-          cat output/results.json
+          ls -l output/ || echo "output directory missing"
+          echo "Printing results.json (if present):"
+          cat output/results.json || echo "output/results.json not found"
 
       - name: Generate submission metadata
         id: metadata
@@ -81,17 +89,19 @@ jobs:
 
       - name: Copy files to submission directory
         run: |
+          mkdir -p submissions
+          mkdir -p results
           cp scenario.toml submissions/${{ steps.metadata.outputs.unique_name }}.toml
           cp output/results.json results/${{ steps.metadata.outputs.unique_name }}.json
 
       - name: Determine target repository
         id: target
         env:
-            GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-            PARENT_REPO=$(gh api repos/${{ github.repository }} --jq '.parent.full_name // "${{ github.repository }}"')
-            echo "Target repository: $PARENT_REPO"
-            echo "repo=$PARENT_REPO" >> $GITHUB_OUTPUT
+          PARENT_REPO=$(gh api repos/${{ github.repository }} --jq '.parent.full_name // "${{ github.repository }}"')
+          echo "Target repository: $PARENT_REPO"
+          echo "repo=$PARENT_REPO" >> $GITHUB_OUTPUT
 
       - name: Create submission branch
         run: |
@@ -103,7 +113,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add submissions/${{ steps.metadata.outputs.unique_name }}.toml results/${{ steps.metadata.outputs.unique_name }}.json
+          git add submissions/${{ steps.metadata.outputs.unique_name }}.toml \
+                 results/${{ steps.metadata.outputs.unique_name }}.json
           git commit -m "Submission: ${{ steps.metadata.outputs.unique_name }}
           Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           git push origin ${{ steps.metadata.outputs.branch_name }}
