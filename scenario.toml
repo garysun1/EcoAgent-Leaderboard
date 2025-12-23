@@ -3,7 +3,7 @@ id = "ecoagent-housing"
 name = "EcoAgent Housing Forecasting"
 description = "Green agent evaluates housing price forecasting agents under resource constraints."
 
-results_path = "output/results.json"
+results_path = "results/results.json"
 
 [green_agent]
 name = "ecoagent-green"
